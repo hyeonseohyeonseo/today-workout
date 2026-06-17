@@ -11,7 +11,6 @@ const Post = require('./models/Post');
 const User = require('./models/User');
 
 const app = express();
-// 포트 설정 (Render 배포 및 로컬 구동 공용)
 const PORT = process.env.PORT || 3000;
 
 // 데이터베이스 연결
@@ -41,7 +40,6 @@ const authMiddleware = (req, res, next) => {
   }
 };
 
-/** --- 사용자 화면 라우터 --- */
 // 1. 메인 페이지 (전체 운동 기록 조회)
 app.get('', async (req, res) => {
   try {
@@ -64,7 +62,6 @@ app.get('/post/:id', async (req, res) => {
   }
 });
 
-/** --- 관리자(나) 화면 및 기능 라우터 --- */
 // 3. 관리자 로그인 페이지 이동
 app.get('/admin', async (req, res) => {
   const locals = { title: "관리자 로그인", description: "오운완 관리자 페이지" };
@@ -89,7 +86,7 @@ app.post('/admin', async (req, res) => {
   }
 });
 
-// 5. 관리자 대시보드 (★중복 코드를 지우고 정상적인 라우팅으로 단일화 완료)
+// 5. 관리자 대시보드
 app.get('/dashboard', authMiddleware, async (req, res) => {
   try {
     const data = await Post.find().sort({ createdAt: -1 });
@@ -108,7 +105,7 @@ app.get('/add-post', authMiddleware, async (req, res) => {
   res.render('add-post', { layout: './layouts/main', locals: { title: "새 기록 작성" } });
 });
 
-// 7. 새 운동 기록 등록 (C)
+// 7. 새 운동 기록 등록
 app.post('/add-post', authMiddleware, async (req, res) => {
   try {
     const newPost = new Post({ title: req.body.title, body: req.body.body });
@@ -119,7 +116,7 @@ app.post('/add-post', authMiddleware, async (req, res) => {
   }
 });
 
-// 8. 운동 기록 수정 페이지 이동 (★에러 처리 추가)
+// 8. 운동 기록 수정 페이지 이동
 app.get('/edit-post/:id', authMiddleware, async (req, res) => {
   try {
     const data = await Post.findOne({ _id: req.params.id });
@@ -129,7 +126,7 @@ app.get('/edit-post/:id', authMiddleware, async (req, res) => {
   }
 });
 
-// 9. 운동 기록 수정하기 (U) (★에러 처리 추가)
+// 9. 운동 기록 수정하기
 app.put('/edit-post/:id', authMiddleware, async (req, res) => {
   try {
     await Post.findByIdAndUpdate(req.params.id, {
@@ -143,7 +140,7 @@ app.put('/edit-post/:id', authMiddleware, async (req, res) => {
   }
 });
 
-// 10. 운동 기록 삭제하기 (D) (★에러 처리 추가)
+// 10. 운동 기록 삭제하기
 app.delete('/delete-post/:id', authMiddleware, async (req, res) => {
   try {
     await Post.deleteOne({ _id: req.params.id });
@@ -159,7 +156,7 @@ app.get('/logout', (req, res) => {
   res.redirect('/');
 });
 
-// 12. [최초 1회용] 관리자 계정 생성용 회원가입 주소 (계정 만들고 나면 주석 처리하세요!)
+// 12. 관리자 계정 생성용 회원가입 주소
 app.post('/register', async (req, res) => {
   try {
     const hashedPassword = await bcrypt.hash(req.body.password, 10);
