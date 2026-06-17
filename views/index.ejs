@@ -1,0 +1,7 @@
+<h2>🔥 오늘의 운동 완료 목록</h2>
+<% data.forEach(post => { %>
+  <div class="card">
+    <h3><a href="/post/<%= post._id %>" style="color: #333; text-decoration: none;"><%= post.title %></a></h3>
+    <small>기록일: <%= post.createdAt.toLocaleDateString() %></small>
+  </div>
+<% }) %>

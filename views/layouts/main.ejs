@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= locals.title %></title>
+  <style>
+    body { font-family: 'Arial', sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; background: #f4f4f4; }
+    header { background: #333; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+    header a { color: #fff; text-decoration: none; margin-left: 15px; }
+    .btn { display: inline-block; background: #007bff; color: #fff; padding: 5px 15px; text-decoration: none; border-radius: 3px; border: none; cursor: pointer; }
+    .btn-danger { background: #dc3545; }
+    .card { background: #fff; padding: 15px; margin-bottom: 15px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a href="/">💪 오운완 기록장</a></h1>
+    <nav>
+      <a href="/">홈</a>
+      <a href="/dashboard">대시보드(관리)</a>
+    </nav>
+  </header>
+  <main style="margin-top: 20px;">
+    <%- body %>
+  </main>
+</body>
+</html>

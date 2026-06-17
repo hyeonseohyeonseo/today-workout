@@ -1,0 +1,15 @@
+<h2>🏋️‍♂️ 오늘의 운동 기록하기</h2>
+<div class="card">
+  <form action="/add-post" method="POST">
+    <div class="form-group">
+      <label>운동 종목 및 부위</label>
+      <input type="text" name="title" placeholder="예: [하체] 스쿼트 루틴" required>
+    </div>
+    <div class="form-group">
+      <label>상세 내용 (무게, 세트 등)</label>
+      <textarea name="body" rows="8" placeholder="예: 60kg 10회 3세트, 80kg 5회 2세트 완료!" required></textarea>
+    </div>
+    <button type="submit" class="btn">기록 등록</button>
+    <a href="/dashboard" class="btn" style="background: #6c757d;">취소</a>
+  </form>
+</div>

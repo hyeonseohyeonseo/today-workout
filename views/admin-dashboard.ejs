@@ -1,0 +1,24 @@
+<div style="display: flex; justify-content: space-between; align-items: center;">
+  <h2>🛠️ 나의 운동 기록 관리 대시보드</h2>
+  <div>
+    <a href="/add-post" class="btn" style="background: #28a745;">+ 새 운동 기록</a>
+    <a href="/logout" class="btn" style="background: #6c757d;">로그아웃</a>
+  </div>
+</div>
+
+<ul style="list-style: none; padding: 0; margin-top: 20px;">
+  <% data.forEach(post => { %>
+    <li class="card" style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <strong><%= post.title %></strong>
+        <span style="color: #888; font-size: 0.8em; margin-left: 10px;"><%= post.createdAt.toLocaleDateString() %></span>
+      </div>
+      <div>
+        <a href="/edit-post/<%= post._id %>" class="btn" style="background: #ffc107; color: #000;">수정</a>
+        <form action="/delete-post/<%= post._id %>?_method=DELETE" method="POST" style="display: inline;">
+          <button type="submit" class="btn btn-danger" onclick="return confirm('정말 삭제하시겠습니까?')">삭제</button>
+        </form>
+      </div>
+    </li>
+  <% }) %>
+</ul>
